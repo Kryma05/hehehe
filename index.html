@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>For My Moon 🌙</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: #000;
+            height: 100vh; overflow: hidden; display: flex;
+            justify-content: center; align-items: center;
+        }
+
+        .bg-foto {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('jeanne.jpeg');
+            background-size: cover; background-position: center;
+            filter: brightness(0.5); z-index: 1;
+        }
+
+        /* Hujan Hati */
+        .heart { position: absolute; color: #ff4d6d; font-size: 20px; z-index: 2; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+        .container { position: relative; z-index: 10; width: 85%; max-width: 400px; text-align: center; }
+
+        .layer {
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            padding: 30px; border-radius: 25px; color: #333;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            display: none; /* Sembunyikan semua layer di awal */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active { display: block; } /* Hanya yang active yang muncul */
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        h2 { color: #d81b60; margin-bottom: 15px; }
+        p { line-height: 1.6; margin-bottom: 20px; }
+
+        input, select {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            border: 1px solid #ddd; border-radius: 12px;
+        }
+
+        button {
+            width: 100%; padding: 15px; border: none; border-radius: 50px;
+            background: linear-gradient(45deg, #d81b60, #ff4d6d);
+            color: white; font-weight: bold; cursor: pointer;
+        }
+
+        video { width: 100%; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        
+        .moon-icon { font-size: 50px; display: block; margin: 10px 0; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        .nickname { color: #d81b60; font-weight: bold; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-foto"></div>
+    <audio id="mySong" loop><source src="musik.mp3" type="audio/mp3"></audio>
+
+    <div class="container">
+        
+        <div class="layer active" id="l1">
+            <span style="font-size: 50px;">🎁</span>
+            <h2>Ada kejutan kecil nih bebee...</h2>
+            <p>Mau liat?</p>
+            <button onclick="nextLayer('l1', 'l2', true)">Buka Sekarang ❤️</button>
+        </div>
+
+        <div class="layer" id="l2">
+            <h2>Haii Cantik.. ✨</h2>
+            <p>setelahh ini. kamu harus pap ke aku 10 kalii wajibbbb.</p>
+            <button onclick="nextLayer('l2', 'l3')">Janjiiii...</button>
+        </div>
+
+        <div class="layer" id="l3">
+            <h2>Siapa nama bini nya dede??????</h2>
+            <input type="text" id="namaJeanne" placeholder="Siapa nama cantikmu?" required>
+            <select id="sayang">
+                <option value="banget">Sayang kamu banget!</option>
+                <option value="unlimited">Sayang kamu tanpa batas ♾️</option>
+            </select>
+            <button onclick="processForm()">Kirim Jawaban</button>
+        </div>
+
+        <div class="layer" id="l4">
+            <h2>Video buat Kamu 🎥</h2>
+            <video id="v1" loop playsinline>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <p style="font-size: 0.8rem;">(Klik lanjut kalau sudah selesai liat)</p>
+            <button onclick="nextLayer('l4', 'l5')">Terakhir...</button>
+        </div>
+
+        <div class="layer" id="l5">
+            <h2>WOFYUUUUUU!</h2>
+            <p id="pesanFinal"></p>
+            <span class="moon-icon">🌙</span>
+            <p class="nickname">"Bulanku"</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #888;">Habis ini kita kmu gaboye mayah?</p>
+        </div>
+
+    </div>
+
+    <script>
+        let namaInput = "";
+
+        // Fungsi pindah layer
+        function nextLayer(curr, next, startMusic = false) {
+            document.getElementById(curr).classList.remove('active');
+            document.getElementById(next).classList.add('active');
+            
+            if(startMusic) document.getElementById('mySong').play();
+            
+            // Jika masuk ke layer video, putar videonya
+            if(next === 'l4') {
+                const v = document.getElementById('v1');
+                v.play();
+            }
+        }
+
+        // Proses Form
+        function processForm() {
+            namaInput = document.getElementById('namaJeanne').value;
+            if(!namaInput) {
+                alert("Isi dulu dong namanya..");
+                return;
+            }
+            nextLayer('l3', 'l4');
+        }
+
+        // Set pesan di layer terakhir
+        window.addEventListener('click', function() {
+            if(document.getElementById('l5').classList.contains('active')) {
+                document.getElementById('pesanFinal').innerText = `Makasih ya ${namaInput} sudah isi formnya. Kamu akan selalu jadi Bulanku yang paling terang.`;
+            }
+        });
+
+        // Animasi Hati
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart'); heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
